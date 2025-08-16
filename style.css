@@ -47,24 +47,6 @@ nav {
   font-size: 17px;
   transition: color 0.3s ease;
 }
-
-/* .navbar a:hover,.navbar a:focus{
-  animation: scroll-up 0.5s ease;
-}
-@keyframes scroll-up {
-      0% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-200%);
-      }
-      51% {
-        transform: translateY(200%);
-      }
-      100% {
-        transform: translateY(0);
-      }
-    } */
 .hero {
     display: flex;
     flex-direction: column;
@@ -393,22 +375,6 @@ nav {
   }
 }
 
-
-/* .view-project {
-  display: inline-block;
-  background: #fff;
-  color: #000;
-  padding: 0.6rem 1.2rem;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: background 0.3s;
-}
-
-.view-project:hover {
-  background: #ddd;
-} */
-
 .card-image {
   flex: 1 1 400px;
 }
@@ -418,7 +384,143 @@ nav {
   height: auto;
   border-radius: 8px;
   object-fit: cover;
+} 
+/* contact section */
+.contact-section{
+  background: linear-gradient(to bottom left,#013b1a,#00003b 10%,#000,#1b1b3c 80%,#030509);
+  /* max-width: 800px; */
+  /* margin: auto; */
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  font-family: Montserrat, sans-serif;
+  gap: 20px;
+  color: #fff;
+  margin: 0 auto;
+  padding: 60px 40px 30px 40px;
 }
+.contact_container{
+  max-width: 800px;
+  padding: 20px;
+}
+.contact-section h2 {
+      font-size: 64px; /* Big heading */
+      margin:0;
+      padding-bottom:15px;
+    }
+
+    .contact-section p {
+      margin-bottom: 20px;
+      color: #ccc;
+      font-size: 18px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .question{
+      margin:0 !important;
+    }
+    .contact-form input,
+.contact-form textarea {
+  background: #333;   /* Keep dark background visible */
+  border: none;
+  border-bottom: 2px solid #939393; /* Default underline */
+  padding: 18px 12px;
+  color: #fff;
+  font-size: 18px;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;  
+  border-bottom: 2px solid #e87b85; /* Pink highlight only at the bottom */
+}
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .checkbox-list label {
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-list input {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .contact-form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+  .contact-form button {
+  background: #e87b85;
+  border: none;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  gap: 8px; /* space between text and icon */
+}
+
+.contact-form button:hover {
+  background: #d26771;
+}
+
+.contact-form .btn-icon {
+  width: 24px;    /* adjust size as needed */
+  height: 24px;
+}
+
+.checkbox-list input[type="checkbox"] {
+  accent-color: #e87b85; /* Pink instead of blue */
+}
+
+    .contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form textarea:-webkit-autofill,
+.contact-form textarea:-webkit-autofill:hover,
+.contact-form textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #333 inset !important; /* Force dark background */
+  -webkit-text-fill-color: #fff !important; /* Keep text white */
+  caret-color: #fff; /* Cursor color */
+  border-bottom: 2px solid #e87b85; /* Match highlight */
+  transition: background-color 5000s ease-in-out 0s; /* Hack to override autofill flash */
+}
+    /* Responsive */
+    @media (max-width: 600px) {
+      .contact-section h2 {
+        font-size: 36px;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        font-size: 16px;
+        padding: 15px;
+      }
+      .contact-form button {
+        font-size: 18px;
+        padding: 18px;
+      }
+    }
   @media (max-width: 600px) {
     .navbar {
       gap: 20px;
