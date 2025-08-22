@@ -6,9 +6,13 @@ html {
     margin: 0;
     padding: 0;
 }
+body{
+  /* background: linear-gradient(to bottom right, black, #0f172a, black) !important; */
+  background: linear-gradient(to bottom right,#030509,#1b1b3c 15%,#000 ,#090935 );  
+}
 .home {
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(to bottom right, black, #0f172a, black);
+  /* background: linear-gradient(to bottom right, black, #0f172a, black); */
   color: white;
   display: flex;
   justify-content: center;  /* centers horizontally */
@@ -165,7 +169,7 @@ nav {
 
 .tech-section{
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(to bottom right,#030509,#1b1b3c 15%,#000,#00003b 80%,#013b1a);
+  /* background: linear-gradient(to bottom right,#030509,#1b1b3c 15%,#000,#00003b 80%,#013b1a); */
   color: white;
   margin: 0 auto;
   padding: 60px 40px;
@@ -233,11 +237,11 @@ nav {
       color: #ccc;
       max-width: unset;
       line-height: 1.6;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
     }
     .portfolio{
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to bottom left,#013b1a,#00003b 15%,#000,#1b1b3c 80%,#030509);
+      /* background: linear-gradient(to bottom left,#013b1a,#00003b 15%,#000,#1b1b3c 80%,#030509); */
       color: white;
       margin: 0 auto;
       padding: 60px 40px 30px 40px;
@@ -387,7 +391,7 @@ nav {
 } 
 /* contact section */
 .contact-section{
-  background: linear-gradient(to bottom left,#013b1a,#00003b 10%,#000,#1b1b3c 80%,#030509);
+  /* background: linear-gradient(to bottom left,#013b1a,#00003b 10%,#000,#1b1b3c 80%,#030509); */
   /* max-width: 800px; */
   /* margin: auto; */
   padding: 60px 20px;
@@ -469,16 +473,20 @@ nav {
   .contact-form button {
   background: #e87b85;
   border: none;
-  padding: 20px;
-  font-size: 20px;
+  padding: 13px 28px;
+  font-size: 18px;
   font-weight: 500;
   cursor: pointer;
   color: #000;
-  display: flex;
+  display: inline-flex;   /* makes button shrink to content */
   align-items: center;
   justify-content: center;
   font-family: 'Montserrat', sans-serif;
-  gap: 8px; /* space between text and icon */
+  gap: 8px;
+  /* border-radius: 6px; */
+  width: auto;            /* no full width on desktop */
+  align-self: flex-start; /* left aligned by default */
+  transition: all 0.3s ease;
 }
 
 .contact-form button:hover {
@@ -486,9 +494,10 @@ nav {
 }
 
 .contact-form .btn-icon {
-  width: 24px;    /* adjust size as needed */
+  width: 24px;
   height: 24px;
 }
+
 
 .checkbox-list input[type="checkbox"] {
   accent-color: #e87b85; /* Pink instead of blue */
@@ -506,6 +515,7 @@ nav {
   border-bottom: 2px solid #e87b85; /* Match highlight */
   transition: background-color 5000s ease-in-out 0s; /* Hack to override autofill flash */
 }
+
     /* Responsive */
     @media (max-width: 600px) {
       .contact-section h2 {
@@ -515,10 +525,6 @@ nav {
       .contact-form textarea {
         font-size: 16px;
         padding: 15px;
-      }
-      .contact-form button {
-        font-size: 18px;
-        padding: 18px;
       }
     }
   @media (max-width: 600px) {
