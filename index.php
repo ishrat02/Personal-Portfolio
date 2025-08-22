@@ -1,3 +1,27 @@
+<?php
+$conn = mysqli_connect('localhost', 'root', '', 'portfolio2') or die('connection failed');
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+if (isset($_POST['send'])) {
+    $first_name = mysqli_real_escape_string($conn, $_POST['first_name']);
+    $last_name  = mysqli_real_escape_string($conn, $_POST['last_name']);
+    $email      = mysqli_real_escape_string($conn, $_POST['email']);
+    $phone      = mysqli_real_escape_string($conn, $_POST['phone']);
+    $services   = isset($_POST['services']) ? implode(", ", $_POST['services']) : '';
+    $message    = mysqli_real_escape_string($conn, $_POST['message']);
+
+    $insert = mysqli_query($conn, "INSERT INTO contacts(first_name, last_name, email, phone, services, message) 
+              VALUES('$first_name','$last_name','$email','$phone','$services','$message')") or die('query failed');
+    if ($insert) {
+        // $toast_message = "<span style='color:green;'>Message sent successfully!</span>";
+        $first_name = $last_name = $email = $phone = $message = '';
+        $services = [];
+    } else {
+        // $toast_message = "<span style='color:red;'>Something went wrong. Please try again.</span>";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -247,33 +271,40 @@
     </div>
   </section>
   <section class="contact-section" id="contact">
-      <div class="contact_container">
-        <h2>Let’s Work Together</h2>
-    <p>Have a project, idea, or opportunity? Feel free to reach out!</p>
+    <div class="contact_container">
+      <h2>Let’s Work Together</h2>
+      <p>Have a project, idea, or opportunity? Feel free to reach out!</p>
 
-    <form class="contact-form">
-      <input type="text" placeholder="First Name*" required>
-      <input type="text" placeholder="Last Name*" required>
-      <input type="email" placeholder="Email*" required>
-      <input type="tel" placeholder="Phone Number">
+      <form class="contact-form" action="" method="POST" id="contactForm">
+  <input type="text" name="first_name" placeholder="First Name*" required>
+  <input type="text" name="last_name" placeholder="Last Name*" required>
+  <input type="email" name="email" placeholder="Email*" required>
+  <input type="number" name="phone" placeholder="Phone Number*" required>
 
-      <p class="question"style="font-size:22px;">What would you like to collaborate on?*</p>
-      <div class="checkbox-list">
-        <label><input type="checkbox"> Mobile App Design</label>
-        <label><input type="checkbox"> Mobile App Development</label>
-        <label><input type="checkbox"> Branding</label>
-        <label><input type="checkbox"> Website</label>
-        <label><input type="checkbox"> UX/UI Design</label>
-      </div>
+  <p class="question" style="font-size:22px;">What would you like to collaborate on?*</p>
+  <div class="checkbox-list">
+    <label><input type="checkbox" name="services[]" value="Mobile App Design"> Mobile App Design</label>
+    <label><input type="checkbox" name="services[]" value="Android Development"> Android Development</label>
+    <label><input type="checkbox" name="services[]" value="Branding"> Branding</label>
+    <label><input type="checkbox" name="services[]" value="Website"> Website</label>
+    <label><input type="checkbox" name="services[]" value="UX/UI Design"> UX/UI Design</label>
+  </div>
 
-      <textarea placeholder="Your Message"></textarea>
+  <textarea name="message" placeholder="Your Message*" required></textarea>
 
-      <button type="submit">
-  Send Message 
-  <img src="arrow-up-right-circle-fill.svg" alt="arrow" class="btn-icon">
-</button>
-    </form>
-      </div>
+  <button type="submit" name="send" onclick="message()">Send Message
+    <img src="arrow-up-right-circle-fill.svg" alt="arrow" class="btn-icon">
+  </button>
+  <div class="result_message">
+    <div class="success" id="success">
+      Your message Successfully Sent!
+    </div>
+    <div class="error" id="error">
+      Fields can't be empty!
+    </div>
+  </div>
+</form>
+    </div>
   </section>
   <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>

@@ -392,8 +392,6 @@ nav {
 /* contact section */
 .contact-section{
   /* background: linear-gradient(to bottom left,#013b1a,#00003b 10%,#000,#1b1b3c 80%,#030509); */
-  /* max-width: 800px; */
-  /* margin: auto; */
   padding: 60px 20px;
   display: flex;
   flex-direction: column;
@@ -408,7 +406,7 @@ nav {
   padding: 20px;
 }
 .contact-section h2 {
-      font-size: 64px; /* Big heading */
+      font-size: 64px; 
       margin:0;
       padding-bottom:15px;
     }
@@ -429,9 +427,9 @@ nav {
     }
     .contact-form input,
 .contact-form textarea {
-  background: #333;   /* Keep dark background visible */
+  background: #333;   
   border: none;
-  border-bottom: 2px solid #939393; /* Default underline */
+  border-bottom: 2px solid #939393; 
   padding: 18px 12px;
   color: #fff;
   font-size: 18px;
@@ -441,7 +439,7 @@ nav {
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;  
-  border-bottom: 2px solid #e87b85; /* Pink highlight only at the bottom */
+  border-bottom: 2px solid #e87b85; 
 }
 
     .checkbox-list {
@@ -478,14 +476,13 @@ nav {
   font-weight: 500;
   cursor: pointer;
   color: #000;
-  display: inline-flex;   /* makes button shrink to content */
+  display: inline-flex;   
   align-items: center;
   justify-content: center;
   font-family: 'Montserrat', sans-serif;
   gap: 8px;
-  /* border-radius: 6px; */
-  width: auto;            /* no full width on desktop */
-  align-self: flex-start; /* left aligned by default */
+  width: auto;            
+  align-self: flex-start; 
   transition: all 0.3s ease;
 }
 
@@ -500,7 +497,7 @@ nav {
 
 
 .checkbox-list input[type="checkbox"] {
-  accent-color: #e87b85; /* Pink instead of blue */
+  accent-color: #e87b85; 
 }
 
     .contact-form input:-webkit-autofill,
@@ -509,13 +506,44 @@ nav {
 .contact-form textarea:-webkit-autofill,
 .contact-form textarea:-webkit-autofill:hover,
 .contact-form textarea:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0px 1000px #333 inset !important; /* Force dark background */
-  -webkit-text-fill-color: #fff !important; /* Keep text white */
-  caret-color: #fff; /* Cursor color */
-  border-bottom: 2px solid #e87b85; /* Match highlight */
-  transition: background-color 5000s ease-in-out 0s; /* Hack to override autofill flash */
+  -webkit-box-shadow: 0 0 0px 1000px #333 inset !important; 
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff; 
+  border-bottom: 2px solid #e87b85; 
+  transition: background-color 5000s ease-in-out 0s; 
+}
+.result_message{
+  width: 100%;
+  position: relative;
+  margin-bottom: 60px;
+  display: flex;
+}
+.result_message .success{
+  font-size: 20px;
+  color: green;
+  position: absolute;
+  animation: buttons .3s linear;
+  display: none;
+}
+.result_message .error{
+  font-size: 20px;
+  color: red;
+  position: absolute;
+  animation: buttons .3s linear;
+  display: none;
 }
 
+@keyframes buttons{
+  0%{
+    transform: scale(0.1);
+  }
+  50%{
+    transform: scale(0.5);
+  }
+  100%{
+    transform: scale(1);
+  }
+}
     /* Responsive */
     @media (max-width: 600px) {
       .contact-section h2 {

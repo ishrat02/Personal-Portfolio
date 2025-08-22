@@ -30,35 +30,6 @@ document.addEventListener('click', (e) => {
 function isTouchDevice() {
   return window.matchMedia("(pointer: coarse)").matches;
 }
-
-// carousel
-var swiper = new Swiper(".swiper", {
-  effect: "coverflow",
-  grabCursor: true,
-  centeredSlides: true,
-  slidesPerView: "auto",
-  coverflowEffect: {
-    rotate: 0,
-    stretch: 0,
-    depth: 100,
-    modifier: 2,
-    slideShadows: true
-  },
-  keyboard: {
-    enabled: true
-  },
-  mousewheel: {
-    forceToAxis: true,
-    sensitivity: 1,
-    thresholdDelta: 70
-  },
-  spaceBetween: 30,
-  loop: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true
-  }
-});
 // Optional: Fade-in effect for cards
 document.querySelectorAll(".portfolio-card").forEach(card => {
   card.style.opacity = 0;
@@ -68,4 +39,17 @@ document.querySelectorAll(".portfolio-card").forEach(card => {
     card.style.transform = "translateY(0)";
     card.style.transition = "all 0.6s ease";
   }, 200);
+});
+//preventing from sending empty checkbox 
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    const checkboxes = document.querySelectorAll('input[name="services[]"]');
+    let oneChecked = false;
+    checkboxes.forEach(cb => {
+        if (cb.checked) oneChecked = true;
+    });
+
+    if (!oneChecked) {
+        e.preventDefault(); // prevent form submission
+        alert("Please select at least one service.");
+    }
 });
