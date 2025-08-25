@@ -53,3 +53,26 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         alert("Please select at least one service.");
     }
 });
+// success message 
+// const form = document.getElementById("contactForm");
+// const popup = document.getElementById("popup");
+
+// form.addEventListener("submit", function(e) {
+//   e.preventDefault(); // prevent page reload
+//   let formData = new FormData(form);
+
+//   fetch("contact.php", {
+//     method: "POST",
+//     body: formData
+//   })
+//   .then(res => res.text())
+//   .then(data => {
+//     if(data.trim() === "success"){
+//       popup.classList.add("open-popup"); 
+//       form.reset();
+//     } else {
+//       alert("Something went wrong, please try again.");
+//     }
+//   })
+//   .catch(err => console.error(err));
+// });

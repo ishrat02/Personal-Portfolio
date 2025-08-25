@@ -7,12 +7,10 @@ html {
     padding: 0;
 }
 body{
-  /* background: linear-gradient(to bottom right, black, #0f172a, black) !important; */
   background: linear-gradient(to bottom right,#030509,#1b1b3c 15%,#000 ,#090935 );  
 }
 .home {
   font-family: 'Segoe UI', sans-serif;
-  /* background: linear-gradient(to bottom right, black, #0f172a, black); */
   color: white;
   display: flex;
   justify-content: center;  /* centers horizontally */
@@ -126,7 +124,7 @@ nav {
   box-shadow: 0 0 10px rgba(59,173,227, 0.6),
     0 0 20px rgba(87,111,230, 0.5),
     0 0 30px rgba(152,68,183, 0.4),
-    0 0 40px rgba(255,53,127, 0.4); /* softened shadow */
+    0 0 40px rgba(255,53,127, 0.4); 
   overflow: hidden;
   position: relative;
   height: 2.8em;
@@ -144,7 +142,7 @@ nav {
   height: 2.2em;
   width: 2.2em;
   border-radius: 30px;
-  box-shadow: 0.1em 0.1em 0.6em 0.2em rgba(0, 0, 0, 0.2); /* adjusted neutral shadow */
+  box-shadow: 0.1em 0.1em 0.6em 0.2em rgba(0, 0, 0, 0.2); 
   right: 0.3em;
   transition: all 0.3s;
 }
@@ -156,7 +154,7 @@ nav {
 .cssbuttons-io-button .icon svg {
   width: 1.1em;
   transition: transform 0.3s;
-  color: rgba(152,68,183,1); /* using one of your gradient tones */
+  color: rgba(152,68,183,1); 
 }
 
 .cssbuttons-io-button:hover .icon svg {
@@ -169,7 +167,6 @@ nav {
 
 .tech-section{
   font-family: 'Segoe UI', sans-serif;
-  /* background: linear-gradient(to bottom right,#030509,#1b1b3c 15%,#000,#00003b 80%,#013b1a); */
   color: white;
   margin: 0 auto;
   padding: 60px 40px;
@@ -195,14 +192,13 @@ nav {
     }
 
     .tech-card {
-      background: rgba(39, 33, 59, 0.4);
+      background: rgba(51, 43, 74, 0.4);
       backdrop-filter: blur(10px);
       border-radius: 12px;
       padding: 20px;
       display: flex;
       align-items: center;
       gap: 15px;
-      /* transition: transform 0.3s, box-shadow 0.3s; */
     }
 
     .tech-card:hover {
@@ -241,17 +237,14 @@ nav {
     }
     .portfolio{
       font-family: 'Segoe UI', sans-serif;
-      /* background: linear-gradient(to bottom left,#013b1a,#00003b 15%,#000,#1b1b3c 80%,#030509); */
       color: white;
       margin: 0 auto;
       padding: 60px 40px 30px 40px;
       color: #fff;
       display: flex;
-      flex-direction: column; /* stack title and cards vertically */
-      /* align-items: center;  */
+      flex-direction: column; 
     }
     .portfolio .section-title {
-      /* font-size: 2.5rem; */
       margin-bottom: 60px;
     }
     .portfolio .section-title h2 {
@@ -265,7 +258,7 @@ nav {
   align-items: center;
   width: 100%;
   margin: 0 auto;
-  padding-bottom: 170px;
+  padding-bottom: 160px;
 }
 
 .card-text {
@@ -307,8 +300,6 @@ nav {
   border-radius: 6px;
   font-size: 0.87rem;
   color:#ccc;
-  /* opacity: 0.4; */
-  /* border: 1px solid #333; */
 }
 /* From Uiverse.io by jawad_8494 */ 
 .super-button {
@@ -391,15 +382,14 @@ nav {
 } 
 /* contact section */
 .contact-section{
-  /* background: linear-gradient(to bottom left,#013b1a,#00003b 10%,#000,#1b1b3c 80%,#030509); */
-  padding: 60px 20px;
+  /* padding: 60px 20px; */
   display: flex;
   flex-direction: column;
   font-family: Montserrat, sans-serif;
   gap: 20px;
   color: #fff;
   margin: 0 auto;
-  padding: 60px 40px 30px 40px;
+  padding: 20px 40px 30px 40px;
 }
 .contact_container{
   max-width: 800px;
@@ -546,7 +536,6 @@ nav {
 }
 /* footer section  */
 .footer {
-  /* background: #0d0d0d; */
   color: #ccc;
   padding: 40px 60px;
   display: flex;
@@ -606,7 +595,52 @@ nav {
 .footer-links ul li a:hover {
   color: #fff;
 }
-
+/* success message  */
+.popup {
+    font-family: 'Poppins', sans-serif;
+    width: 400px;
+    background: #fff;
+    border-radius: 6px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.1);
+    text-align: center;
+    padding: 0 30px 30px;
+    color: #333;
+    visibility: hidden;
+    transition: transform 0.4s, visibility 0.4s;
+    z-index: 9999;
+}
+.popup img{
+    width: 100px;
+    margin-top:-50px;
+    border-radius:50% ;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.popup h2{
+    font-size: 38px;
+    font-weight: 500;
+    margin: 30px 0 10px;
+}
+.popup button{
+    width: 100%;
+    margin-top:50px;
+    padding:10px 0;
+    background: #6fd649;
+    color: #fff;
+    border: 0;
+    outline: none;
+    font-size:18px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.open-popup{
+    visibility: visible;
+    top:50%;
+    transform: translate(-50%,-50%) scale(1);
+}
     /* Responsive */
     @media (max-width: 600px) {
       .contact-section h2 {
@@ -687,5 +721,31 @@ nav {
     .cssbuttons-io-button {
       flex-direction: row;
       justify-content: center;
+    }
+    .popup {
+        width: 90%;            
+        max-width: 360px;      
+        padding: 15px 20px 25px;
+    }
+
+    .popup img {
+        width: 90px;           
+        margin-top: -45px;    
+    }
+
+    .popup h2 {
+        font-size: 34px;       
+        margin: 25px 0 10px;
+    }
+
+    .popup p {
+        font-size: 16px;       
+        margin: 0;
+    }
+
+    .popup button {
+        font-size: 16px;       
+        padding: 10px 0;
+        margin-top: 40px;      
     }
   }

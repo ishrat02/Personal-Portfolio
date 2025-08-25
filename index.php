@@ -3,7 +3,7 @@ $conn = mysqli_connect('localhost', 'root', '', 'portfolio2') or die('connection
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
-if (isset($_POST['send'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $first_name = mysqli_real_escape_string($conn, $_POST['first_name']);
     $last_name  = mysqli_real_escape_string($conn, $_POST['last_name']);
     $email      = mysqli_real_escape_string($conn, $_POST['email']);
@@ -17,9 +17,11 @@ if (isset($_POST['send'])) {
         // $toast_message = "<span style='color:green;'>Message sent successfully!</span>";
         $first_name = $last_name = $email = $phone = $message = '';
         $services = [];
+        echo "success";
     } else {
-        // $toast_message = "<span style='color:red;'>Something went wrong. Please try again.</span>";
+        echo "error";
     }
+    exit;
 }
 ?>
 <!DOCTYPE html>
@@ -275,7 +277,7 @@ if (isset($_POST['send'])) {
       <h2>Let’s Work Together</h2>
       <p>Have a project, idea, or opportunity? Feel free to reach out!</p>
 
-      <form class="contact-form" action="" method="POST" id="contactForm">
+      <form class="contact-form" method="POST" id="contactForm">
         <input type="text" name="first_name" placeholder="First Name*" required>
         <input type="text" name="last_name" placeholder="Last Name*" required>
         <input type="email" name="email" placeholder="Email*" required>
@@ -292,18 +294,16 @@ if (isset($_POST['send'])) {
 
         <textarea name="message" placeholder="Your Message*" required></textarea>
 
-        <button type="submit" name="send" onclick="message()">Send Message
+        <button type="submit" name="send">Send Message
           <img src="arrow-up-right-circle-fill.svg" alt="arrow" class="btn-icon">
         </button>
-        <div class="result_message">
-          <div class="success" id="success">
-            Your message Successfully Sent!
-          </div>
-          <div class="error" id="error">
-            Fields can't be empty!
-          </div>
-        </div>
       </form>
+      <div class="popup" id="popup">
+        <img src="404-tick.png" alt="tick">
+        <h2>Thank You!</h2>
+        <p>Your message has been successfully submitted.</p>
+        <button type="button" onclick="closePopup()">OK</button>
+      </div>
     </div>
   </section>
   <footer class="footer">
@@ -322,15 +322,6 @@ if (isset($_POST['send'])) {
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
-      <!-- <div> -->
-        <!-- <h3>Projects</h3> -->
-        <!-- <ul> -->
-          <!-- <li><a href="#">Productive Panda</a></li> -->
-          <!-- <li><a href="#">Tic Tac Toe</a></li> -->
-          <!-- <li><a href="#">Personal Portfolio</a></li> -->
-          <!-- <li><a href="#">NextCut</a></li> -->
-        <!-- </ul> -->
-      <!-- </div> -->
       <div>
         <h3>Socials</h3>
         <ul>
@@ -340,6 +331,38 @@ if (isset($_POST['send'])) {
       </div>
     </div>
   </footer>
+  <script>
+    let popup = document.getElementById("popup");
+let form = document.getElementById("contactForm");
+
+function openPopup() {
+  popup.classList.add("open-popup");
+}
+function closePopup() {
+  popup.classList.remove("open-popup");
+}
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault(); // prevent page reload
+
+  let formData = new FormData(form);
+
+  fetch("", { // send to same PHP file
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.text())
+  .then(data => {
+    if (data.trim() === "success") {
+      openPopup();  // show popup **after successful DB insert**
+      form.reset(); // clear form
+    } else {
+      alert("Something went wrong!");
+    }
+  })
+  .catch(err => console.error(err));
+});
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script src="script.js"></script>
