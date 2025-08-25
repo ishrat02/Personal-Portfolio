@@ -469,7 +469,7 @@ nav {
     }
 
   .contact-form button {
-  background: #e87b85;
+  background: #ddd6d6;
   border: none;
   padding: 13px 28px;
   font-size: 18px;
@@ -487,7 +487,7 @@ nav {
 }
 
 .contact-form button:hover {
-  background: #d26771;
+  background: #c0bebe;
 }
 
 .contact-form .btn-icon {
@@ -497,7 +497,7 @@ nav {
 
 
 .checkbox-list input[type="checkbox"] {
-  accent-color: #e87b85; 
+  accent-color: #8a8888; 
 }
 
     .contact-form input:-webkit-autofill,
@@ -544,6 +544,69 @@ nav {
     transform: scale(1);
   }
 }
+/* footer section  */
+.footer {
+  /* background: #0d0d0d; */
+  color: #ccc;
+  padding: 40px 60px;
+  display: flex;
+  flex-wrap: wrap;
+  font-family:'Inter', sans-serif;
+  line-height: 28px;
+  justify-content: space-between;
+  border-top: 1px solid #222;
+}
+
+.footer-left {
+  flex: 1;
+  min-width: 200px;
+  justify-content: flex-start;
+}
+
+.footer-left h2 {
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.footer-left p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 60px;
+  flex: 2;
+  flex-wrap: wrap;
+}
+
+.footer-links h3 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #fff;
+}
+
     /* Responsive */
     @media (max-width: 600px) {
       .contact-section h2 {
@@ -593,6 +656,15 @@ nav {
       font-size: 15px;
       padding-left: 1em;
       padding-right: 3em;
+    }
+    .footer {
+    flex-direction: column;
+    gap: 30px;
+    }
+
+    .footer-links {
+      gap: 30px;
+      justify-content: flex-start;
     }
   }
 

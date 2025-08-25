@@ -236,76 +236,110 @@ if (isset($_POST['send'])) {
           />
         </div>
       </div>
-    <div class="portfolio-card">
-      <div class="card-text">
-        <p class="card-category">Web Development <span>•</span> 2025</p>
-        <h3 class="card-title">Personal portfolio</h3>
-        <p class="card-description">
-          A basic portfolio website built with HTML, CSS, and JavaScript to practice layout, styling, and responsive design.
-        </p>
-        <div class="card-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>PHP</span>
-        </div> 
-        <button class="super-button">
-          <span>View Project</span>
-          <svg fill="none" viewBox="0 0 24 24" class="arrow">
-            <path
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              stroke-width="2"
-              stroke="currentColor"
-              d="M5 12h14M13 6l6 6-6 6"
-            ></path>
-          </svg>
-        </button>
+      <div class="portfolio-card">
+        <div class="card-text">
+          <p class="card-category">Web Development <span>•</span> 2025</p>
+          <h3 class="card-title">Personal portfolio</h3>
+          <p class="card-description">
+            A basic portfolio website built with HTML, CSS, and JavaScript to practice layout, styling, and responsive design.
+          </p>
+          <div class="card-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>PHP</span>
+          </div> 
+          <button class="super-button">
+            <span>View Project</span>
+            <svg fill="none" viewBox="0 0 24 24" class="arrow">
+              <path
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                stroke-width="2"
+                stroke="currentColor"
+                d="M5 12h14M13 6l6 6-6 6"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div class="card-image">
+          <img
+            src="b7b6b186-4008-41a5-b239-88f420c754e3.png"
+            alt="Modern E-commerce"
+          />
+        </div>
       </div>
-      <div class="card-image">
-        <img
-          src="b7b6b186-4008-41a5-b239-88f420c754e3.png"
-          alt="Modern E-commerce"
-        />
-      </div>
-    </div>
-  </section>
+    </section>
   <section class="contact-section" id="contact">
     <div class="contact_container">
       <h2>Let’s Work Together</h2>
       <p>Have a project, idea, or opportunity? Feel free to reach out!</p>
 
       <form class="contact-form" action="" method="POST" id="contactForm">
-  <input type="text" name="first_name" placeholder="First Name*" required>
-  <input type="text" name="last_name" placeholder="Last Name*" required>
-  <input type="email" name="email" placeholder="Email*" required>
-  <input type="number" name="phone" placeholder="Phone Number*" required>
+        <input type="text" name="first_name" placeholder="First Name*" required>
+        <input type="text" name="last_name" placeholder="Last Name*" required>
+        <input type="email" name="email" placeholder="Email*" required>
+        <input type="number" name="phone" placeholder="Phone Number*" required>
 
-  <p class="question" style="font-size:22px;">What would you like to collaborate on?*</p>
-  <div class="checkbox-list">
-    <label><input type="checkbox" name="services[]" value="Mobile App Design"> Mobile App Design</label>
-    <label><input type="checkbox" name="services[]" value="Android Development"> Android Development</label>
-    <label><input type="checkbox" name="services[]" value="Branding"> Branding</label>
-    <label><input type="checkbox" name="services[]" value="Website"> Website</label>
-    <label><input type="checkbox" name="services[]" value="UX/UI Design"> UX/UI Design</label>
-  </div>
+        <p class="question" style="font-size:22px;">What would you like to collaborate on?*</p>
+        <div class="checkbox-list">
+          <label><input type="checkbox" name="services[]" value="Mobile App Design"> Mobile App Design</label>
+          <label><input type="checkbox" name="services[]" value="Android Development"> Android Development</label>
+          <label><input type="checkbox" name="services[]" value="Branding"> Branding</label>
+          <label><input type="checkbox" name="services[]" value="Website"> Website</label>
+          <label><input type="checkbox" name="services[]" value="UX/UI Design"> UX/UI Design</label>
+        </div>
 
-  <textarea name="message" placeholder="Your Message*" required></textarea>
+        <textarea name="message" placeholder="Your Message*" required></textarea>
 
-  <button type="submit" name="send" onclick="message()">Send Message
-    <img src="arrow-up-right-circle-fill.svg" alt="arrow" class="btn-icon">
-  </button>
-  <div class="result_message">
-    <div class="success" id="success">
-      Your message Successfully Sent!
-    </div>
-    <div class="error" id="error">
-      Fields can't be empty!
-    </div>
-  </div>
-</form>
+        <button type="submit" name="send" onclick="message()">Send Message
+          <img src="arrow-up-right-circle-fill.svg" alt="arrow" class="btn-icon">
+        </button>
+        <div class="result_message">
+          <div class="success" id="success">
+            Your message Successfully Sent!
+          </div>
+          <div class="error" id="error">
+            Fields can't be empty!
+          </div>
+        </div>
+      </form>
     </div>
   </section>
+  <footer class="footer">
+    <div class="footer-left">
+      <h2>Ishrat Binte Ahmed</h2>
+      <p>© 2025 | All rights reserved.</p>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h3>Navigate</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <!-- <div> -->
+        <!-- <h3>Projects</h3> -->
+        <!-- <ul> -->
+          <!-- <li><a href="#">Productive Panda</a></li> -->
+          <!-- <li><a href="#">Tic Tac Toe</a></li> -->
+          <!-- <li><a href="#">Personal Portfolio</a></li> -->
+          <!-- <li><a href="#">NextCut</a></li> -->
+        <!-- </ul> -->
+      <!-- </div> -->
+      <div>
+        <h3>Socials</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/ishrat-binte-ahmed/">LinkedIn</a></li>
+          <li><a href="https://github.com/ishrat02/">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
   <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
   <script src="script.js"></script>
