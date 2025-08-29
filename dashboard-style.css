@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Mozilla+Text:wght@200..700&family=Oswald:wght@200..700&family=Poetsen+One&display=swap'); 
+*{ 
+    font-family: 'DM Sans', sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+:root{ 
+    --blue: #2a2185; 
+    --white: #fff; 
+    --gray: #f5f5f5; 
+    --black1: #222; 
+    --black2: #999; 
+} 
+body{ 
+    min-height: 100vh; 
+    overflow-x: hidden; 
+} 
+.container{ 
+    position: relative; 
+    width: 100%; 
+} 
+.navigation{ 
+    position: fixed; 
+    width: 300px; 
+    height: 100%; 
+    background: var(--blue); 
+    border-left: 10px solid var(--blue); 
+    transition: 0.5s; 
+    overflow: hidden; 
+} 
+.navigation.active{ 
+    width: 80px; 
+} 
+.navigation ul{ 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+} 
+.navigation ul li{ 
+    position: relative; 
+    width: 100%; 
+    list-style: none; 
+    padding-left: 5px; 
+    border-top-left-radius: 30px; 
+    border-bottom-left-radius: 30px; 
+} 
+.navigation ul li:nth-child(1){ 
+    margin-top: 15px;
+    margin-bottom: 40px; 
+    pointer-events: none; 
+} 
+.navigation ul li:hover, .navigation ul li.hovered{ 
+    background-color: var(--white); 
+} 
+.navigation ul li a{ 
+    position: relative; 
+    display: block; 
+    width: 100%; 
+    display: flex; 
+    text-decoration: none; 
+    color: var(--white); 
+} 
+.navigation ul li:hover a, .navigation ul li.hovered a{ 
+    color: var(--blue); 
+} 
+.navigation ul li a .icon{ 
+    position: relative; 
+    display: block; 
+    min-width: 60px; 
+    height: 60px; 
+    line-height: 60px; 
+    text-align: center; 
+} 
+.navigation ul li a .icon i{ 
+    font-size: 1.75rem; 
+} 
+.navigation ul li a .title{ 
+    position: relative; 
+    display: block; 
+    padding: 0 10px; 
+    height: 60px; 
+    line-height: 60px; 
+    text-align: start; 
+    white-space: nowrap; 
+} 
+.navigation ul li:hover a::before, .navigation ul li.hovered a::before{ 
+    content: ""; 
+    position: absolute; 
+    right: 0; 
+    top: -50px; 
+    width: 50px; 
+    height: 50px; 
+    background-color:transparent; 
+    border-radius: 50%; 
+    box-shadow: 30px 30px 0 10px var(--white); 
+    pointer-events: none; 
+} 
+.navigation ul li:hover a::after, .navigation ul li.hovered a::after{ 
+    content: ""; 
+    position: absolute; 
+    right: 0; 
+    bottom: -50px; 
+    width: 50px; 
+    height: 50px; 
+    background-color:transparent; 
+    border-radius: 50%; 
+    box-shadow: 30px -30px 0 10px var(--white); 
+    pointer-events: none; 
+} 
+.close-btn {
+    display: none;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 2rem;
+    color: var(--white);
+    cursor: pointer;
+    z-index: 1001;
+}
+.main{ 
+    position: absolute; 
+    left: 300px; 
+    width: calc(100% - 300px); 
+    min-height: 100vh; 
+    background: var(--white); 
+    transition: 0.5s; 
+} 
+.main.active{ 
+    left: 80px; 
+    width: calc(100% - 80px); 
+} 
+.topbar{ 
+    position: fixed;
+    width: 100%; 
+    height: 60px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 10px; /* balanced spacing */ 
+    background: var(--white); 
+    border-bottom: 1px solid var(--gray); 
+} 
+.toggle{ 
+    /* padding: 5px; */
+    position: relative; 
+    width: 60px; 
+    height: 60px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; 
+    font-size: 2.5rem; 
+} 
+.main-content{
+    padding-top: 60px;
+}
+.section {
+    display: none;
+    padding: 20px;
+}
+
+.section.active {
+    display: block;
+}
+.badge {
+    background: #e74c3c;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 12px;
+    margin-left: 6px;
+}
+/* ================= Mobile (≤480px) ================= */
+@media (max-width: 991px) {
+    .navigation {
+        position: fixed;       /* make sure it's fixed above main */
+        z-index: 999;          /* above main content */
+        left: -300px;
+        width: 300px;
+    }
+    .navigation.active {
+        left: 0;
+        width: 300px;
+    }
+    .main {
+        left: 0;
+        width: 100%;
+    }
+    .main.active {
+        left: 300px;           /* pushed when sidebar open */
+        width: calc(100% - 300px);
+    }
+    .toggle {
+        position: fixed;       /* fixed above everything */
+        /* top: 10px;             adjust as needed */
+        /* right: 10px;           */
+        z-index: 1001;         /* above sidebar */
+    }
+}
+
+/* ================= Mobile (≤480px) ================= */
+@media (max-width: 480px) {
+    .navigation {
+        position: fixed;
+        z-index: 999;          /* must be above main content */
+        width: 100%;
+        left: -100%;
+    }
+    .navigation.active {
+        left: 0;
+        width: 100%;
+    }
+    .main, .main.active {
+        left: 0;
+        width: 100%;           /* main stays in background */
+    }
+    body.navigation-open::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.3); /* semi-transparent overlay */
+        z-index: 998;               /* behind toggle, above main */
+    }
+    /* .navigation.active + .main .toggle,
+    body.navigation-open .toggle {
+        color: var(--white);  
+    } */
+    .close-btn {
+        display: block;
+        color: #fff;
+    }
+}

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const textEl = document.getElementById('text_change');
 const originalText = "Based in Bangladesh";
-const changedText = "স্বাগতম";
+const changedText = "আপনাকে স্বাগতম 🤗!";
 
 // Change on hover (optional: handled with CSS)
 textEl.addEventListener('mouseenter', () => {
