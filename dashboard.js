@@ -46,3 +46,91 @@ navLinks.forEach((link, idx) => {
 
 // Default section
 showSection('inbox-section');
+
+// show message popup
+// document.querySelectorAll('.message-row').forEach(row => {
+//   row.addEventListener('click', function(e) {
+//     // Prevent checkbox click from opening modal
+//     if (e.target.type === 'checkbox') return;
+
+//     const id = this.getAttribute('data-id');
+
+//     // Fetch full details via AJAX
+//     fetch('message-details.php?id=' + id)
+//       .then(res => res.json())
+//       .then(data => {
+//         document.getElementById('modalName').textContent = data.first_name + " " + data.last_name;
+//         document.getElementById('modalEmail').textContent = data.email;
+//         document.getElementById('modalPhone').textContent = data.phone;
+//         document.getElementById('modalServices').textContent = data.services;
+//         document.getElementById('modalMessage').textContent = data.message;
+//         document.getElementById('modalDate').textContent = data.date;
+//         document.getElementById('messageModal').style.display = 'flex';
+//       });
+//   });
+// });
+
+// // Close modal
+// document.querySelector('.close-modal').onclick = function() {
+//   document.getElementById('messageModal').style.display = 'none';
+// };
+// window.onclick = function(event) {
+//   if (event.target.id === 'messageModal') {
+//     document.getElementById('messageModal').style.display = 'none';
+//   }
+// };
+let messageIds = [];
+let currentIndex = -1;
+
+document.querySelectorAll('.message-row').forEach((row, index) => {
+  const id = row.getAttribute('data-id');
+  messageIds.push(id);
+
+  row.addEventListener('click', function(e) {
+    if (e.target.type === 'checkbox') return; // ignore checkbox clicks
+    currentIndex = index;
+    openMessage(id);
+  });
+});
+
+function openMessage(id) {
+  fetch('message-details.php?id=' + id)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('modalName').textContent = data.first_name + " " + data.last_name;
+      document.getElementById('modalEmail').textContent = data.email;
+      document.getElementById('modalPhone').textContent = data.phone;
+      document.getElementById('modalServices').textContent = data.services;
+      document.getElementById('modalMessage').textContent = data.message;
+      document.getElementById('modalDate').textContent = data.date;
+      document.getElementById('messageModal').style.display = 'flex';
+
+      // Enable/disable nav buttons
+      document.getElementById('prevMsg').disabled = (currentIndex <= 0);
+      document.getElementById('nextMsg').disabled = (currentIndex >= messageIds.length - 1);
+    });
+}
+
+document.getElementById('prevMsg').addEventListener('click', () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    openMessage(messageIds[currentIndex]);
+  }
+});
+
+document.getElementById('nextMsg').addEventListener('click', () => {
+  if (currentIndex < messageIds.length - 1) {
+    currentIndex++;
+    openMessage(messageIds[currentIndex]);
+  }
+});
+
+// Close modal
+document.querySelector('.close-modal').onclick = function() {
+  document.getElementById('messageModal').style.display = 'none';
+};
+window.onclick = function(event) {
+  if (event.target.id === 'messageModal') {
+    document.getElementById('messageModal').style.display = 'none';
+  }
+};

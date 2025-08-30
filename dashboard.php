@@ -94,48 +94,69 @@ if (!isset($_SESSION['username'])) {
     ?>
 
     <div class="inbox-container" style="border:1px solid #ddd; border-radius:5px; margin-top:15px;">
-      <form method="POST" id="inboxForm">
-        <div class="inbox-header" style="display:flex; align-items:center; padding:10px; border-bottom:1px solid #ddd;">
-          <input type="checkbox" id="selectAll">
-          <label for="selectAll" style="margin-left:5px;">Select All</label>
-          <button type="submit" name="delete" id="deleteBtn" class="delete-btn" 
-                  style="margin-left:10px; background:#e74c3c; color:#fff; border:none; padding:5px 10px; cursor:pointer; display:none; border-radius:3px;">
-              <i class="fas fa-trash"></i> Delete
-          </button>
-        </div>
-        <table style="width:100%; border-collapse:collapse;">
-          <?php while($row = mysqli_fetch_assoc($result)): ?>
-          <tr style="border-bottom:1px solid #eee;">
-            <td style="padding:12px;"><input type="checkbox" name="selected[]" value="<?= $row['id']; ?>" class="selectRow"></td>
-            <td class="name" style="font-weight:bold; width:20%; padding:12px;"><?= htmlspecialchars($row['first_name'] . " " . $row['last_name']); ?></td>
-            <td class="services" style="color:#555; width:25%; padding:12px;"><?= htmlspecialchars($row['services']); ?></td>
-            <td class="message" style="
-    color:#333;
-    padding:12px;
-    word-break: break-word;
-">
-    <?php 
-        $words = preg_split('/\s+/u', $row['message']); // split by spaces (Unicode-safe)
-        $short_msg = implode(' ', array_slice($words, 0, 5));
-        if(count($words) > 5) $short_msg .= '...';
+        <form method="POST" id="inboxForm">
+            <div class="inbox-header" style="display:flex; align-items:center; padding:10px; border-bottom:1px solid #ddd;">
+            <input type="checkbox" id="selectAll">
+            <label for="selectAll" style="margin-left:5px;">Select All</label>
+            <button type="submit" name="delete" id="deleteBtn" class="delete-btn" 
+                    style="margin-left:10px; background:#e74c3c; color:#fff; border:none; padding:5px 10px; cursor:pointer; display:none; border-radius:3px;">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+            </div>
+            <table style="width:100%; border-collapse:collapse;">
+            <?php while($row = mysqli_fetch_assoc($result)): ?>
+            <tr style="border-bottom:1px solid #eee;" class="message-row" data-id="<?= $row['id']; ?>">
+                <td style="padding:12px;"><input type="checkbox" name="selected[]" value="<?= $row['id']; ?>" class="selectRow"></td>
+                <td class="name" style="font-weight:bold; width:20%; padding:12px;"><?= htmlspecialchars($row['first_name'] . " " . $row['last_name']); ?></td>
+                <td class="services" style="color:#555; width:25%; padding:12px;"><?= htmlspecialchars($row['services']); ?></td>
+                <td class="message" style="color:#333;padding:12px;word-break: break-word;">
+                    <?php 
+                        $words = preg_split('/\s+/u', $row['message']); // split by spaces (Unicode-safe)
+                        $short_msg = implode(' ', array_slice($words, 0, 5));
+                        if(count($words) > 5) $short_msg .= '...';
 
-        // Also truncate if no spaces, max 50 characters (Unicode-safe)
-        if(mb_strlen($short_msg) > 50) {
-            $short_msg = mb_substr($short_msg, 0, 50) . '...';
-        }
-
-        echo htmlspecialchars($short_msg);
-    ?>
-</td>
-            <td class="date" style="color:#666; width:10%; text-align:right; padding:12px;">
-                <?= date("d M", strtotime($row['created_at'])); ?>
-            </td>
-          </tr>
-          <?php endwhile; ?>
-        </table>
-      </form>
+                        // Also truncate if no spaces, max 50 characters (Unicode-safe)
+                        if(mb_strlen($short_msg) > 50) {
+                            $short_msg = mb_substr($short_msg, 0, 50) . '...';
+                        }
+                        echo htmlspecialchars($short_msg);
+                    ?>
+                </td>
+                <td class="date" style="color:#666; width:10%; text-align:right; padding:12px;">
+                    <?= date("d M", strtotime($row['created_at'])); ?>
+                </td>
+            </tr>
+            <?php endwhile; ?>
+            </table>
+        </form>
     </div>
-
+    <!-- messages modal  -->
+    <div id="messageModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button id="prevMsg" class="nav-btn">&larr;</button>
+                <h3>Message Details</h3>
+                <button id="nextMsg" class="nav-btn">&rarr;</button>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Name:</strong> <span id="modalName"></span></p>
+                <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+                <br>
+                <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+                <p><strong>Services:</strong> <span id="modalServices"></span></p>
+                <br>
+                <hr>
+                <br>
+                <!-- <p><strong>Message:</strong></p> -->
+                <p id="modalMessage" style="white-space:pre-line;"></p>
+                <br>
+                <hr>
+                <br>
+                <p><strong>Date:</strong> <span id="modalDate"></span></p>
+            </div>
+        </div>
+    </div>
     <script>
       const selectAll = document.getElementById('selectAll');
       const checkboxes = document.querySelectorAll('.selectRow');
