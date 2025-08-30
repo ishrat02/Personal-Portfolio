@@ -107,11 +107,10 @@ if (!isset($_SESSION['username'])) {
           <?php while($row = mysqli_fetch_assoc($result)): ?>
           <tr style="border-bottom:1px solid #eee;">
             <td style="padding:12px;"><input type="checkbox" name="selected[]" value="<?= $row['id']; ?>" class="selectRow"></td>
-            <td style="font-weight:bold; width:20%; padding:12px;"><?= htmlspecialchars($row['first_name'] . " " . $row['last_name']); ?></td>
-            <td style="color:#555; width:25%; padding:12px;"><?= htmlspecialchars($row['services']); ?></td>
-            <td style="
+            <td class="name" style="font-weight:bold; width:20%; padding:12px;"><?= htmlspecialchars($row['first_name'] . " " . $row['last_name']); ?></td>
+            <td class="services" style="color:#555; width:25%; padding:12px;"><?= htmlspecialchars($row['services']); ?></td>
+            <td class="message" style="
     color:#333;
-    max-width:45%;
     padding:12px;
     word-break: break-word;
 ">
@@ -128,7 +127,7 @@ if (!isset($_SESSION['username'])) {
         echo htmlspecialchars($short_msg);
     ?>
 </td>
-            <td style="color:#666; width:10%; text-align:right; padding:12px;">
+            <td class="date" style="color:#666; width:10%; text-align:right; padding:12px;">
                 <?= date("d M", strtotime($row['created_at'])); ?>
             </td>
           </tr>
