@@ -30,11 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ishrat Binte Ahmed</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-K5m8m7u..." crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -187,7 +188,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <span>Firebase</span>
             <span>Java</span>
           </div>
-          <button class="super-button">
+          <button class="super-button" 
+          data-title="Productive Panda"
+          data-desc="Boost your productivity with Productive Panda. Manage tasks, goals, and daily to-dos—all in one place."
+          data-tags="Android Studio, Firebase, Java"
+          data-img="things-34-workflow-automation-hero.jpg"
+          data-github="https://github.com/ishrat02/Productive-Panda">
             <span>View Project</span>
             <svg fill="none" viewBox="0 0 24 24" class="arrow">
               <path
@@ -218,7 +224,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <span>Android Studio</span>
             <span>Java</span>
           </div>
-          <button class="super-button">
+          <button class="super-button"
+          data-title="Tic Tac Toe"
+          data-desc="Play classic Tic Tac Toe with your friend offline. Simple, fun, and lightweight!"
+          data-tags="Android Studio, Java"
+          data-img="maxresdefault.jpg"
+          data-github="https://github.com/ishrat02/Tic-Tac-Toe-Android-Application">
             <span>View Project</span>
             <svg fill="none" viewBox="0 0 24 24" class="arrow">
               <path
@@ -251,7 +262,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <span>JavaScript</span>
             <span>PHP</span>
           </div> 
-          <button class="super-button">
+          <button class="super-button" 
+          data-title="Personal Portfolio"
+          data-desc="My first portfolio website. Fully responsive with HTML, CSS, JavaScript, and PHP for backend."
+          data-tags="HTML, CSS, JavaScript, PHP"
+          data-img="b7b6b186-4008-41a5-b239-88f420c754e3.png"
+          data-github="https://github.com/ishrat02/personal-portfolio"
+          data-demo="https://yourdomain.com">
             <span>View Project</span>
             <svg fill="none" viewBox="0 0 24 24" class="arrow">
               <path
@@ -272,6 +289,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
       </div>
     </section>
+    <div class="bottom-sheet" id="bottomSheet">
+  <div class="sheet-overlay"></div>
+  <div class="content">
+    <div class="header">
+      <div class="drag-icon"><span></span></div>
+    </div>
+    <div class="body">
+      <h2 id="sheetTitle">Project Title</h2>
+      <img id="sheetImg" src="" alt="" style="width:100%;border-radius:8px;margin:15px 0;">
+      <p id="sheetDesc"></p>
+      <div id="sheetTags" class="card-tags"></div>
+      <div id="sheetLinks" style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+  </div>
+</div>
   <section class="contact-section" id="contact">
     <div class="contact_container">
       <h2>Let’s Work Together</h2>

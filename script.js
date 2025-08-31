@@ -76,3 +76,129 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
 //   })
 //   .catch(err => console.error(err));
 // });
+// open bottom sheet 
+const showModalBtns = document.querySelectorAll(".super-button"); // get all buttons
+const bottomSheet = document.querySelector(".bottom-sheet");
+const sheetOverlay = bottomSheet.querySelector(".sheet-overlay");
+const sheetContent = bottomSheet.querySelector(".content");
+const dragIcon = bottomSheet.querySelector(".drag-icon");
+const sheetTitle = document.getElementById("sheetTitle");
+const sheetDesc = document.getElementById("sheetDesc");
+const sheetImg = document.getElementById("sheetImg");
+const sheetTags = document.getElementById("sheetTags");
+const sheetLinks = document.getElementById("sheetLinks");
+let isDragging = false;
+const showBottomSheet = () => {
+  bottomSheet.classList.add("show");
+};
+const hideBottomSheet = () => {
+  bottomSheet.classList.remove("show");
+};
+const dragStart = () => {
+  isDragging = true;
+};
+const dragging = (e) => {
+  if (!isDragging) return;
+  
+  // Calculate height relative to bottom
+  const newHeight = window.innerHeight - e.clientY;
+
+  // Prevent overflow (don’t let it go bigger than viewport)
+  if (newHeight < 100) {
+    sheetContent.style.height = `100px`; // minimum
+  } else if (newHeight > window.innerHeight) {
+    sheetContent.style.height = `${window.innerHeight}px`; // max
+  } else {
+    sheetContent.style.height = `${newHeight}px`;
+  }
+};
+const dragStop = () => {
+  isDragging = false;
+  sheetContent.style.transition = "0.3s ease";
+  const currentHeight = parseInt(sheetContent.style.height);
+
+  if (currentHeight < window.innerHeight / 2) {
+    // Close if sheet dragged more than halfway down
+    bottomSheet.classList.remove("show");
+    sheetContent.style.height = ""; // reset height
+  }
+};
+document.addEventListener("mouseup", dragStop);
+dragIcon.addEventListener("mousedown", dragStart);
+document.addEventListener("mousemove", dragging);
+showModalBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const title = btn.getAttribute("data-title");
+    const desc = btn.getAttribute("data-desc");
+    const tags = btn.getAttribute("data-tags");
+    const img = btn.getAttribute("data-img");
+    const github = btn.getAttribute("data-github");
+    const demo = btn.getAttribute("data-demo");
+
+    // Fill data
+    sheetTitle.textContent = title;
+    sheetDesc.textContent = desc;
+    sheetImg.src = img;
+    sheetImg.alt = title;
+
+    // Tags
+    sheetTags.innerHTML = "";
+    tags.split(",").forEach(tag => {
+      const span = document.createElement("span");
+      span.textContent = tag.trim();
+      sheetTags.appendChild(span);
+    });
+
+    // Links
+    sheetLinks.innerHTML = "";
+    if (github) {
+  const btn = document.createElement("a");
+  btn.href = github;
+  btn.target = "_blank";
+  btn.classList.add("btn-github");
+  btn.innerHTML = `
+    <span><i class="fa-brands fa-github"></i>View on GitHub</span>
+  `;
+  sheetLinks.appendChild(btn);
+}
+
+if (demo) {
+  const btn = document.createElement("a");
+  btn.href = demo;
+  btn.target = "_blank";
+  btn.classList.add("btn-demo");
+  btn.innerHTML = `<span><i class="fa-solid fa-globe"></i> Live Demo</span>`;
+  sheetLinks.appendChild(btn);
+}
+    bottomSheet.classList.add("show");
+  });
+});
+sheetOverlay.addEventListener("click", hideBottomSheet);
+// Touch events for mobile
+dragIcon.addEventListener("touchstart", (e) => {
+  isDragging = true;
+  sheetContent.style.transition = "none";
+}, { passive: true });
+
+document.addEventListener("touchmove", (e) => {
+  if (!isDragging) return;
+  e.preventDefault(); // prevent scrolling
+  const touchY = e.touches[0].clientY;
+  const newHeight = window.innerHeight - touchY;
+
+  const clampedHeight = Math.max(100, Math.min(newHeight, window.innerHeight));
+  sheetContent.style.height = `${clampedHeight}px`;
+}, { passive: false });
+
+document.addEventListener("touchend", () => {
+  if (!isDragging) return;
+  isDragging = false;
+  sheetContent.style.transition = "0.3s ease";
+
+  const currentHeight = parseInt(sheetContent.style.height);
+
+  if (currentHeight < window.innerHeight / 2) {
+    bottomSheet.classList.remove("show");
+    sheetContent.style.height = "";
+  }
+});
