@@ -1,10 +1,9 @@
 <?php
 session_start();
 
-// If session not set, check cookie
 if (!isset($_SESSION['username'])) {
     if (isset($_COOKIE['username'])) {
-        $_SESSION['username'] = $_COOKIE['username']; // Restore session from cookie
+        $_SESSION['username'] = $_COOKIE['username']; 
     } else {
         header('Location: admin.php');
         exit;
@@ -69,16 +68,14 @@ $msg_count = $msg_count_row['total'];
             </div>
         </div>
         <div class="main-content">
-            <!-- Inbox Section (default visible) -->
             <div class="section" id="inbox-section">
                 <h2>Inbox</h2><br>
                             
                 <?php
-                include 'config.php'; // database connection
+                include 'config.php'; 
                 $msg_count_result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM contacts");
                 $msg_count_row = mysqli_fetch_assoc($msg_count_result);
                 $msg_count = $msg_count_row['total'];
-                // Delete selected messages
                 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                     if (!empty($_POST['selected'])) {
                         $ids = array_map('intval', $_POST['selected']);
@@ -88,28 +85,22 @@ $msg_count = $msg_count_row['total'];
                     }
                 }
 
-                // Fetch messages
                 $result = mysqli_query($conn, "SELECT id, first_name, last_name, services, message, created_at 
                                             FROM contacts ORDER BY created_at DESC");
                 ?>
-                <div class="inbox-header" style="display:flex; align-items:center; padding:10px;">
+                <div class="inbox-header">
                     <input type="checkbox" id="selectAll">
-                    <label for="selectAll" style="margin-left:5px;">Select All</label>
-                    <button type="submit" name="delete" id="deleteBtn" class="delete-btn"
-                            style="margin-left:10px; background:#e74c3c; color:#fff; border:none; padding:5px 10px; cursor:pointer; display:none; border-radius:3px;">
-                        <i class="fas fa-trash"></i> Delete
-                    </button>
+                    <label for="selectAll" class="selectAlllabel">Select All</label>
+                    <button type="submit" name="delete" id="deleteBtn" class="delete-btn-inbox" form="inboxForm"><i class="fas fa-trash"></i> Delete</button>
                 </div>
                 <div class="inbox-container">
                     <form method="POST" id="inboxForm">
-                        <!-- scrollable wrapper -->
                         <div class="inbox-table-wrapper">
                             <table class="inbox-table">
                                 <thead>
                                     <tr>
                                         <th></th>
                                         <th>Name</th>
-                                        <!-- <th>Services</th> -->
                                         <th class="message-heading">Message</th>
                                         <th>Date</th>
                                     </tr>
@@ -119,7 +110,6 @@ $msg_count = $msg_count_row['total'];
                                     <tr class="message-row" data-id="<?= $row['id']; ?>">
                                         <td><input type="checkbox" name="selected[]" value="<?= $row['id']; ?>" class="selectRow"></td>
                                         <td class="name"><?= htmlspecialchars($row['first_name'] . " " . $row['last_name']); ?></td>
-                                        <!-- <td class="services"><?= htmlspecialchars($row['services']); ?></td> -->
                                         <td class="message">
                                             <?php 
                                                 $words = preg_split('/\s+/u', $row['message']);
@@ -139,8 +129,6 @@ $msg_count = $msg_count_row['total'];
                         </div>
                     </form>
                 </div>
-
-                <!-- messages modal  -->
                 <div id="messageModal" class="modal" style="display:none;">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -158,7 +146,6 @@ $msg_count = $msg_count_row['total'];
                             <br>
                             <hr>
                             <br>
-                            <!-- <p><strong>Message:</strong></p> -->
                             <p id="modalMessage" style="white-space:pre-line;"></p>
                             <br>
                             <hr>
@@ -168,44 +155,46 @@ $msg_count = $msg_count_row['total'];
                     </div>
                 </div>
                 <script>
-                const selectAll = document.getElementById('selectAll');
-                const checkboxes = document.querySelectorAll('.selectRow');
-                const deleteBtn = document.getElementById('deleteBtn');
+                    const selectAll = document.getElementById('selectAll');
+                    const checkboxes = document.querySelectorAll('.selectRow');
+                    const deleteBtn = document.getElementById('deleteBtn');
 
-                function updateDeleteBtn() {
-                    const anyChecked = [...checkboxes].some(cb => cb.checked);
-                    deleteBtn.style.display = anyChecked ? 'inline-block' : 'none';
-                }
+                    function updateDeleteBtn() {
+                        const checkedBoxes = [...checkboxes].filter(cb => cb.checked);
+                        const count = checkedBoxes.length;
 
-                selectAll.addEventListener('change', () => {
-                    checkboxes.forEach(cb => cb.checked = selectAll.checked);
-                    updateDeleteBtn();
-                });
+                        if (count > 0) {
+                            deleteBtn.style.display = 'inline-block';
+                            deleteBtn.innerHTML = `<i class="fas fa-trash"></i> Delete (${count})`;
+                        } else {
+                            deleteBtn.style.display = 'none';
+                        }
+                    }
 
-                checkboxes.forEach(cb => cb.addEventListener('change', updateDeleteBtn));
+                    selectAll.addEventListener('change', () => {
+                        checkboxes.forEach(cb => cb.checked = selectAll.checked);
+                        updateDeleteBtn();
+                    });
+
+                    checkboxes.forEach(cb => cb.addEventListener('change', updateDeleteBtn));
                 </script>
             </div>
-            <!-- Edit Projects Section -->
             <div class="section" id="edit-section">
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                     <h2 id="editSectionTitle">Edit Projects</h2>
-                    <button id="backBtn" style="display:none; background:#555; color:#fff; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;">
-                    ← Back
-                    </button>
+                    <button id="backBtn">← Back</button>
                 </div>
-                <!-- Project Options (Default View) -->
-                <div class="project-options" id="projectOptions" style="display:flex; gap:20px; margin-top:20px;">
-                    <div class="card" id="addProjectCard" style="flex:1; border:1px solid #ccc; border-radius:10px; padding:20px; text-align:center; cursor:pointer;">
+                <div class="project-options" id="projectOptions">
+                    <div class="card" id="addProjectCard">
                     <h3>Add Project</h3>
                     <p>Create a new portfolio project.</p>
                     </div>
-                    <div class="card" id="modifyProjectCard" style="flex:1; border:1px solid #ccc; border-radius:10px; padding:20px; text-align:center; cursor:pointer;">
+                    <div class="card" id="modifyProjectCard">
                     <h3>Modify Projects</h3>
                     <p>Update or delete existing projects.</p>
                     </div>
                 </div>
-                <!-- Add Project Form -->
-                <div id="addProjectForm" style="display:none; margin-top:20px;">
+                <div id="addProjectForm">
                     <form action="projects-handler.php" method="POST" enctype="multipart/form-data">
                         <input type="hidden" name="action" value="add">
                         
@@ -236,8 +225,7 @@ $msg_count = $msg_count_row['total'];
                         <button type="submit">Save Project</button>
                     </form>
                 </div>
-
-                <div id="modifyProjectsList" style="display:none; margin-top:20px;">
+                <div id="modifyProjectsList">
                     <h3>All Projects</h3><br>
                     <div class="table-wrapper">
                         <table class="projects-table">
@@ -260,7 +248,7 @@ $msg_count = $msg_count_row['total'];
                                             <td class='notOnsmaller'>".htmlspecialchars($p['category'])."</td>
                                             <td class='notOnsmaller'>".htmlspecialchars($p['year'])."</td>
                                             <td class='actions'>
-                                            <form action='projects-handler.php' method='POST' style='display:inline;' onsubmit='return confirm(\"Are you sure you want to delete this project?\");'>
+                                            <form action='projects-handler.php' class='project-handler-form' method='POST' onsubmit='return confirm(\"Are you sure you want to delete this project?\");'>
                                                 <input type='hidden' name='action' value='delete'>
                                                 <input type='hidden' name='id' value='{$p['id']}'>
                                                 <button type='submit' class='btn-delete'>Delete</button>
@@ -274,9 +262,7 @@ $msg_count = $msg_count_row['total'];
                         </table>
                     </div>
                 </div>
-
-                <!-- Modify Project Modal -->
-                <div id="modifyModal" class="modal" style="display:none;">
+                <div id="modifyModal" class="modal">
                     <div class="modal-content">
                         <div class="modal-header">
                         <h3>Edit Project</h3>
@@ -288,7 +274,6 @@ $msg_count = $msg_count_row['total'];
                     </div>
                 </div>
             </div>
-            <!-- Sign Out Section -->
             <div class="section" id="signout-section">
                 <h2>Sign Out</h2><br>
                 <p>Click <a href="logout.php">here</a> to sign out.</p>

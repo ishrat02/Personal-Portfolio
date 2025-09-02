@@ -6,7 +6,6 @@ const textEl = document.getElementById('text_change');
 const originalText = "Based in Bangladesh";
 const changedText = "আপনাকে স্বাগতম 🤗!";
 
-// Change on hover (optional: handled with CSS)
 textEl.addEventListener('mouseenter', () => {
   if (!isTouchDevice()) textEl.textContent = changedText;
 });
@@ -15,12 +14,10 @@ textEl.addEventListener('mouseleave', () => {
   if (!isTouchDevice()) textEl.textContent = originalText;
 });
 
-    // Change on touch or click (mobile)
 textEl.addEventListener('click', () => {
   if (isTouchDevice()) textEl.textContent = changedText;
 });
 
-    // Revert text when clicking/tapping outside
 document.addEventListener('click', (e) => {
   if (isTouchDevice() && !textEl.contains(e.target)) {
     textEl.textContent = originalText;
@@ -30,7 +27,6 @@ document.addEventListener('click', (e) => {
 function isTouchDevice() {
   return window.matchMedia("(pointer: coarse)").matches;
 }
-// Optional: Fade-in effect for cards
 document.querySelectorAll(".portfolio-card").forEach(card => {
   card.style.opacity = 0;
   card.style.transform = "translateY(20px)";
@@ -39,8 +35,7 @@ document.querySelectorAll(".portfolio-card").forEach(card => {
     card.style.transform = "translateY(0)";
     card.style.transition = "all 0.6s ease";
   }, 200);
-});
-//preventing from sending empty checkbox 
+}); 
 document.getElementById('contactForm').addEventListener('submit', function(e) {
     const checkboxes = document.querySelectorAll('input[name="services[]"]');
     let oneChecked = false;
@@ -49,34 +44,10 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     });
 
     if (!oneChecked) {
-        e.preventDefault(); // prevent form submission
+        e.preventDefault(); 
         alert("Please select at least one service.");
     }
 });
-// success message 
-// const form = document.getElementById("contactForm");
-// const popup = document.getElementById("popup");
-
-// form.addEventListener("submit", function(e) {
-//   e.preventDefault(); // prevent page reload
-//   let formData = new FormData(form);
-
-//   fetch("contact.php", {
-//     method: "POST",
-//     body: formData
-//   })
-//   .then(res => res.text())
-//   .then(data => {
-//     if(data.trim() === "success"){
-//       popup.classList.add("open-popup"); 
-//       form.reset();
-//     } else {
-//       alert("Something went wrong, please try again.");
-//     }
-//   })
-//   .catch(err => console.error(err));
-// });
-// open bottom sheet 
 const showModalBtns = document.querySelectorAll(".super-button"); // get all buttons
 const bottomSheet = document.querySelector(".bottom-sheet");
 const sheetOverlay = bottomSheet.querySelector(".sheet-overlay");
@@ -99,15 +70,13 @@ const dragStart = () => {
 };
 const dragging = (e) => {
   if (!isDragging) return;
-  
-  // Calculate height relative to bottom
+
   const newHeight = window.innerHeight - e.clientY;
 
-  // Prevent overflow (don’t let it go bigger than viewport)
   if (newHeight < 100) {
-    sheetContent.style.height = `100px`; // minimum
+    sheetContent.style.height = `100px`; 
   } else if (newHeight > window.innerHeight) {
-    sheetContent.style.height = `${window.innerHeight}px`; // max
+    sheetContent.style.height = `${window.innerHeight}px`; 
   } else {
     sheetContent.style.height = `${newHeight}px`;
   }
@@ -118,9 +87,8 @@ const dragStop = () => {
   const currentHeight = parseInt(sheetContent.style.height);
 
   if (currentHeight < window.innerHeight / 2) {
-    // Close if sheet dragged more than halfway down
     bottomSheet.classList.remove("show");
-    sheetContent.style.height = ""; // reset height
+    sheetContent.style.height = ""; 
   }
 };
 document.addEventListener("mouseup", dragStop);
@@ -135,13 +103,11 @@ showModalBtns.forEach(btn => {
     const github = btn.getAttribute("data-github");
     const demo = btn.getAttribute("data-demo");
 
-    // Fill data
     sheetTitle.textContent = title;
     sheetDesc.textContent = desc;
     sheetImg.src = img;
     sheetImg.alt = title;
 
-    // Tags
     sheetTags.innerHTML = "";
     tags.split(",").forEach(tag => {
       const span = document.createElement("span");
@@ -149,7 +115,6 @@ showModalBtns.forEach(btn => {
       sheetTags.appendChild(span);
     });
 
-    // Links
     sheetLinks.innerHTML = "";
     if (github) {
   const btn = document.createElement("a");
@@ -174,7 +139,7 @@ if (demo) {
   });
 });
 sheetOverlay.addEventListener("click", hideBottomSheet);
-// Touch events for mobile
+
 dragIcon.addEventListener("touchstart", (e) => {
   isDragging = true;
   sheetContent.style.transition = "none";
@@ -182,7 +147,7 @@ dragIcon.addEventListener("touchstart", (e) => {
 
 document.addEventListener("touchmove", (e) => {
   if (!isDragging) return;
-  e.preventDefault(); // prevent scrolling
+  e.preventDefault(); 
   const touchY = e.touches[0].clientY;
   const newHeight = window.innerHeight - touchY;
 

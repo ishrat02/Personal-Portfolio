@@ -30,7 +30,6 @@ function showSection(sectionId) {
 
 // Map nav index to section IDs
 const sectionMap = {
-    0: 'dashboard-section',
     1: 'inbox-section',
     2: 'edit-section',
     3: 'signout-section'
@@ -54,7 +53,7 @@ document.querySelectorAll('.message-row').forEach((row, index) => {
   messageIds.push(id);
 
   row.addEventListener('click', function(e) {
-    if (e.target.type === 'checkbox') return; // ignore checkbox clicks
+    if (e.target.type === 'checkbox') return; 
     currentIndex = index;
     openMessage(id);
   });
@@ -71,8 +70,6 @@ function openMessage(id) {
       document.getElementById('modalMessage').textContent = data.message;
       document.getElementById('modalDate').textContent = data.date;
       document.getElementById('messageModal').style.display = 'flex';
-
-      // Enable/disable nav buttons
       document.getElementById('prevMsg').disabled = (currentIndex <= 0);
       document.getElementById('nextMsg').disabled = (currentIndex >= messageIds.length - 1);
     });
@@ -92,7 +89,6 @@ document.getElementById('nextMsg').addEventListener('click', () => {
   }
 });
 
-// Close modal
 document.querySelector('.close-modal').onclick = function() {
   document.getElementById('messageModal').style.display = 'none';
 };
@@ -102,16 +98,15 @@ window.onclick = function(event) {
   }
 };
 //toggle logic in edit projects section
-document.getElementById("addProjectCard").onclick = () => {
-  document.getElementById("addProjectForm").style.display = "block";
-  document.getElementById("modifyProjectsList").style.display = "none";
-};
+// document.getElementById("addProjectCard").onclick = () => {
+//   document.getElementById("addProjectForm").style.display = "block";
+//   document.getElementById("modifyProjectsList").style.display = "none";
+// };
 
-document.getElementById("modifyProjectCard").onclick = () => {
-  document.getElementById("modifyProjectsList").style.display = "block";
-  document.getElementById("addProjectForm").style.display = "none";
-};
-//newly added js
+// document.getElementById("modifyProjectCard").onclick = () => {
+//   document.getElementById("modifyProjectsList").style.display = "block";
+//   document.getElementById("addProjectForm").style.display = "none";
+// };
 const addCard = document.getElementById("addProjectCard");
 const modifyCard = document.getElementById("modifyProjectCard");
 const addForm = document.getElementById("addProjectForm");
