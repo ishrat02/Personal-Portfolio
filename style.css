@@ -13,7 +13,7 @@ body{
   font-family: 'Segoe UI', sans-serif;
   color: white;
   display: flex;
-  justify-content: center;  /* centers horizontally */
+  justify-content: center;  
   align-items: center;
   padding-bottom: 90px;
 }
@@ -32,7 +32,6 @@ nav {
 .navbar {
   background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(9px);
-  /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); */
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 30px;
   padding: 16px 30px;
@@ -107,7 +106,6 @@ nav {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* From Uiverse.io by adamgiebl */ 
 .cssbuttons-io-button {
   background: linear-gradient(45deg, rgba(59,173,227,1) 0%, rgba(87,111,230,1) 25%, rgba(152,68,183,1) 51%, rgba(255,53,127,1) 100%);
   color: white;
@@ -288,24 +286,14 @@ nav {
   max-width: 500px;
 }
 
-/* .card-tags {
-  margin: 1rem 0;
-} */
-
 .portfolio-card .card-tags span {
-  /* display: inline-block; */
   background: #272b3b;
-  /* padding: 9px 16px;
-  margin: 0.2rem;
-  border-radius: 6px;
-  font-size: 0.87rem;*/
   color:#e2e1e1; 
 }
 .portfolio-card .card-tags span:hover{
   background: #40465e;
   color: #fff;
 }
-/* From Uiverse.io by jawad_8494 */ 
 .super-button {
   position: relative;
   display: inline-flex;
@@ -327,7 +315,6 @@ nav {
   backdrop-filter: blur(8px);
   z-index: 1;
 }
-
 .super-button::before {
   content: "";
   position: absolute;
@@ -339,7 +326,6 @@ nav {
   animation: rotate 4s linear infinite;
   z-index: -2;
 }
-
 .super-button::after {
   content: "";
   position: absolute;
@@ -439,7 +425,6 @@ nav {
   transition: transform 0.3s ease-in-out;
   color: #00ffff;
 }
-/* Title */
 .bottom-sheet h2 {
   font-family: Montserrat, sans-serif;
   font-size: 32px;
@@ -447,7 +432,6 @@ nav {
   font-weight: 600;
 }
 
-/* Tags */
 .card-tags {
   font-family: Montserrat, sans-serif;
   margin: 15px 0;
@@ -467,7 +451,6 @@ nav {
   background: #3b3b3b;
 }
 
-/* Description */
 #sheetDesc {
   font-size: 18px;
   color: #ccc;
@@ -475,7 +458,6 @@ nav {
   font-family: Montserrat, sans-serif;
 }
 
-/* Links */
 .sheet-links {
   display: flex;
   gap: 10px;
@@ -514,7 +496,6 @@ nav {
 .btn-github i,
 .btn-demo i {
   margin-right: 6px;
-  /* font-size: 16px; */
   vertical-align: middle;
 }
 @keyframes rotate {
@@ -538,7 +519,6 @@ nav {
 } 
 /* contact section */
 .contact-section{
-  /* padding: 60px 20px; */
   display: flex;
   flex-direction: column;
   font-family: Montserrat, sans-serif;

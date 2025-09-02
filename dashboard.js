@@ -46,39 +46,6 @@ navLinks.forEach((link, idx) => {
 
 // Default section
 showSection('inbox-section');
-
-// show message popup
-// document.querySelectorAll('.message-row').forEach(row => {
-//   row.addEventListener('click', function(e) {
-//     // Prevent checkbox click from opening modal
-//     if (e.target.type === 'checkbox') return;
-
-//     const id = this.getAttribute('data-id');
-
-//     // Fetch full details via AJAX
-//     fetch('message-details.php?id=' + id)
-//       .then(res => res.json())
-//       .then(data => {
-//         document.getElementById('modalName').textContent = data.first_name + " " + data.last_name;
-//         document.getElementById('modalEmail').textContent = data.email;
-//         document.getElementById('modalPhone').textContent = data.phone;
-//         document.getElementById('modalServices').textContent = data.services;
-//         document.getElementById('modalMessage').textContent = data.message;
-//         document.getElementById('modalDate').textContent = data.date;
-//         document.getElementById('messageModal').style.display = 'flex';
-//       });
-//   });
-// });
-
-// // Close modal
-// document.querySelector('.close-modal').onclick = function() {
-//   document.getElementById('messageModal').style.display = 'none';
-// };
-// window.onclick = function(event) {
-//   if (event.target.id === 'messageModal') {
-//     document.getElementById('messageModal').style.display = 'none';
-//   }
-// };
 let messageIds = [];
 let currentIndex = -1;
 
@@ -134,3 +101,64 @@ window.onclick = function(event) {
     document.getElementById('messageModal').style.display = 'none';
   }
 };
+//toggle logic in edit projects section
+document.getElementById("addProjectCard").onclick = () => {
+  document.getElementById("addProjectForm").style.display = "block";
+  document.getElementById("modifyProjectsList").style.display = "none";
+};
+
+document.getElementById("modifyProjectCard").onclick = () => {
+  document.getElementById("modifyProjectsList").style.display = "block";
+  document.getElementById("addProjectForm").style.display = "none";
+};
+//newly added js
+const addCard = document.getElementById("addProjectCard");
+const modifyCard = document.getElementById("modifyProjectCard");
+const addForm = document.getElementById("addProjectForm");
+const modifyList = document.getElementById("modifyProjectsList");
+const options = document.getElementById("projectOptions");
+const backBtn = document.getElementById("backBtn");
+const title = document.getElementById("editSectionTitle");
+
+addCard.addEventListener("click", () => {
+  options.style.display = "none";
+  addForm.style.display = "block";
+  title.textContent = "Add Project";
+  backBtn.style.display = "inline-block";
+});
+
+modifyCard.addEventListener("click", () => {
+  options.style.display = "none";
+  modifyList.style.display = "block";
+  title.textContent = "Modify Project";
+  backBtn.style.display = "inline-block";
+});
+
+backBtn.addEventListener("click", () => {
+  addForm.style.display = "none";
+  modifyList.style.display = "none";
+  options.style.display = "flex";
+  title.textContent = "Edit Projects";
+  backBtn.style.display = "none";
+});
+
+const modifyBtns = document.querySelectorAll(".modifyBtn");
+const modifyModal = document.getElementById("modifyModal");
+const modifyModalBody = document.getElementById("modifyModalBody");
+const closeModal = modifyModal.querySelector(".close-modal");
+
+modifyBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.getAttribute("data-id");
+    fetch(`projects-handler.php?action=edit&id=${id}`)
+      .then(res => res.text())
+      .then(html => {
+        modifyModalBody.innerHTML = html;
+        modifyModal.style.display = "block";
+      });
+  });
+});
+
+closeModal.addEventListener("click", () => {
+  modifyModal.style.display = "none";
+});

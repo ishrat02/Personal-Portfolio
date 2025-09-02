@@ -143,7 +143,6 @@ body{
     border-bottom: 1px solid var(--gray); 
 } 
 .toggle{ 
-    /* padding: 5px; */
     position: relative; 
     width: 60px; 
     height: 60px; 
@@ -177,7 +176,60 @@ body{
     cursor: pointer;
     transition: background 0.2s ease;
 }
-/* messages details modal  */
+.inbox-container {
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;  
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  border: none;
+}
+
+.inbox-table-wrapper {
+  width: 100%;
+  overflow-x: auto;   
+  -webkit-overflow-scrolling: touch; 
+}
+
+.inbox-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* min-width: 400px;  */
+}
+
+.inbox-table th, 
+.inbox-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.inbox-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #333;
+}
+
+.inbox-table tr:last-child td {
+  border-bottom: none; 
+}
+
+.delete-btn {
+  background: #f87171;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.delete-btn:hover {
+  background: #ef4444;
+}
+/* message details modal  */
 .modal {
   position: fixed;
   top: 0;
@@ -189,23 +241,23 @@ body{
   justify-content: center;
   align-items: center;
   z-index: 2000;
-  padding: 20px; /* prevents modal touching edges on small screens */
-  overflow: hidden; /* no scroll outside modal */
+  padding: 20px; 
+  overflow: hidden; 
 }
 
 .modal-content {
   background: #fff;
-  border-radius: 12px;         /* rounded corners always visible */
+  border-radius: 12px;         
   width: 90%;
   max-width: 500px;
   max-height: 90%;
   display: flex;
-  flex-direction: column;      /* split header & body */
-  overflow: hidden;            /* contain internal scroll */
+  justify-content:center;
+  flex-direction: column;      
+  overflow: hidden;            
   position: relative;
 }
 
-/* header area with sticky close button */
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -220,16 +272,17 @@ body{
 
 .modal-body {
   padding: 16px;
-  overflow-y: auto;            /* scroll only inside body */
-  word-wrap: break-word;       /* break long words */
-  overflow-wrap: break-word;   /* modern version */
+  overflow-y: auto;            
+  word-wrap: break-word;       
+  overflow-wrap: break-word;   
 }
 
-/* close button */
+
 .close-modal {
   font-size: 1.5rem;
   cursor: pointer;
 }
+/* next prev button  */
 .nav-btn {
   background: none;
   border: none;
@@ -242,7 +295,153 @@ body{
   opacity: 0.4;
   cursor: not-allowed;
 }
-/* reponsive design  */
+.table-wrapper {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  /* min-width: 600px; */
+}
+
+.projects-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280; 
+  background: #f9fafb;
+}
+
+.projects-table td {
+  padding: 14px 16px;
+  font-size: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.projects-table tr:last-child td {
+  border-bottom: none;
+}
+
+.btn-delete,
+.btn-modify {
+  padding: 6px 12px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.btn-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-delete:hover {
+  background: #fca5a5;
+}
+
+.btn-modify {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.btn-modify:hover {
+  background: #93c5fd;
+}
+/* Form container */
+#addProjectForm form{
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-family: "Poppins", sans-serif;
+}
+
+.modify-class {
+  flex: 0 1 700px;    
+  width: 100%;
+  max-width: 700px;      
+  background: #fff;
+  padding: 30px;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box; 
+}
+/* Labels */
+#addProjectForm form label,
+.modify-class label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+/* Inputs, textarea, file */
+#addProjectForm form input,
+#addProjectForm form textarea,
+#addProjectForm form select,
+.modify-class input,
+.modify-class textarea,
+.modify-class select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+#addProjectForm form input:focus,
+#addProjectForm form textarea:focus,
+#addProjectForm form select:focus,
+.modify-class input:focus,
+.modify-class textarea:focus,
+.modify-class select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+/* Textarea */
+#addProjectForm form textarea,
+.modify-class textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Button */
+#addProjectForm form button,
+.modify-class button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #4facfe, #7366ff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#addProjectForm form button:hover,
+.modify-class button:hover {
+  opacity: 0.9;
+}
+.current-image{
+    color: rgb(75, 75, 231);
+}
 @media (max-width: 991px) {
     .navigation {
         position: fixed;       
@@ -266,6 +465,17 @@ body{
         position: fixed;       
         z-index: 1001;         
     }
+    .inbox-container .message{
+        display: none;
+    }
+    .inbox-container .message-heading{
+        display: none;
+    }
+    .notOnsmaller {
+        display: none;
+    }
+    
+    /* .onColumn{} */
 }
 
 @media (max-width: 768px) {
@@ -297,58 +507,4 @@ body{
         display: block;
         color: #fff;
     }
-    .inbox-container tr {
-        display: flex;
-        flex-wrap: wrap; 
-        border-bottom: 1px solid #ddd;
-        /* margin-bottom: 10px; */
-        padding: 8px 0;
-        min-width: 0;
-    }
-
-    .inbox-container td {
-        padding: 4px 3px;
-        border: none;
-    }
-
-    .inbox-container td input[type="checkbox"] {
-        order: 0;
-        flex-basis: 100%; 
-        margin-bottom: 4px;
-    }
-
-    .inbox-container td.name {
-    order: 1;
-    flex: 1 1 auto;          
-    min-width: 0;            
-    font-weight: bold;
-    overflow: hidden;        
-    text-overflow: ellipsis; 
-    white-space: nowrap;    
-}
-
-.inbox-container td.date {
-    order: 2;
-    flex: 1 1 auto;        
-    color: #666;
-    text-align: right;
-    white-space: nowrap;   
-}
-    .inbox-container td.services {
-        order: 3;
-        flex-basis: 100%;
-        margin-top: 4px;
-        color: #555;
-    }
-
-    .inbox-container td.message {
-        order: 4;
-        width: 100%; 
-        margin-top: 4px;
-        color: #333;
-        overflow-wrap: break-word;
-    }
-}
-@media (max-width: 480px){
-
 }

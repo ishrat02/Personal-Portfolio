@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $insert = mysqli_query($conn, "INSERT INTO contacts(first_name, last_name, email, phone, services, message) 
               VALUES('$first_name','$last_name','$email','$phone','$services','$message')") or die('query failed');
     if ($insert) {
-        // $toast_message = "<span style='color:green;'>Message sent successfully!</span>";
         $first_name = $last_name = $email = $phone = $message = '';
         $services = [];
         echo "success";
@@ -173,121 +172,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </section>
     <section class="portfolio" id="projects">
       <div class="section-title">
-        <h2>Featured Projects</h2>
-        <!-- <hr> -->
-      </div>
-      <div class="portfolio-card">
-        <div class="card-text">
-          <p class="card-category">Android App Development <span>•</span> 2024</p>
-          <h3 class="card-title">Productive Panda</h3>
-          <p class="card-description">
-            Boost your productivity with <strong>Productive Panda</strong>, the simple app for managing tasks, goals, and daily to-dos—all in one place.
-          </p>
-          <div class="card-tags">
-            <span>Android Studio</span>
-            <span>Firebase</span>
-            <span>Java</span>
+    <h2>Featured Projects</h2>
+  </div>
+
+  <?php
+  $query = "SELECT * FROM projects ORDER BY year DESC";
+  $result = mysqli_query($conn, $query);
+
+  if (mysqli_num_rows($result) > 0) {
+      while ($row = mysqli_fetch_assoc($result)) {
+          ?>
+          <div class="portfolio-card">
+            <div class="card-text">
+              <p class="card-category">
+                <?php echo htmlspecialchars($row['category']); ?> 
+                <span>•</span> 
+                <?php echo htmlspecialchars($row['year']); ?>
+              </p>
+              <h3 class="card-title"><?php echo htmlspecialchars($row['name']); ?></h3>
+              <p class="card-description"><?php echo htmlspecialchars($row['description']); ?></p>
+
+              <?php if (!empty($row['tags'])): ?>
+              <div class="card-tags">
+                <?php 
+                  $tags = explode(",", $row['tags']);
+                  foreach ($tags as $tag) {
+                      echo "<span>" . htmlspecialchars(trim($tag)) . "</span>";
+                  }
+                ?>
+              </div>
+              <?php endif; ?>
+
+              <button class="super-button"
+                data-title="<?php echo htmlspecialchars($row['name']); ?>"
+                data-desc="<?php echo htmlspecialchars($row['description']); ?>"
+                data-tags="<?php echo htmlspecialchars($row['tags']); ?>"
+                data-img="<?php echo htmlspecialchars($row['image']); ?>"
+                <?php if (!empty($row['github_link'])): ?>
+                  data-github="<?php echo htmlspecialchars($row['github_link']); ?>"
+                <?php endif; ?>
+                <?php if (!empty($row['demo_link'])): ?>
+                  data-demo="<?php echo htmlspecialchars($row['demo_link']); ?>"
+                <?php endif; ?>
+              >
+                <span>View Project</span>
+                <svg fill="none" viewBox="0 0 24 24" class="arrow">
+                  <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2"
+                        stroke="currentColor" d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="card-image">
+              <img src="<?php echo htmlspecialchars($row['image']); ?>" 
+                   alt="<?php echo htmlspecialchars($row['name']); ?>" />
+            </div>
           </div>
-          <button class="super-button" 
-          data-title="Productive Panda"
-          data-desc="Boost your productivity with Productive Panda. Manage tasks, goals, and daily to-dos—all in one place."
-          data-tags="Android Studio, Firebase, Java"
-          data-img="things-34-workflow-automation-hero.jpg"
-          data-github="https://github.com/ishrat02/Productive-Panda">
-            <span>View Project</span>
-            <svg fill="none" viewBox="0 0 24 24" class="arrow">
-              <path
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="2"
-                stroke="currentColor"
-                d="M5 12h14M13 6l6 6-6 6"
-              ></path>
-            </svg>
-          </button>
-        </div>
-        <div class="card-image">
-          <img
-            src="things-34-workflow-automation-hero.jpg"
-            alt="Productive Panda"
-          />
-        </div>
-      </div>
-      <div class="portfolio-card">
-        <div class="card-text">
-          <p class="card-category">Android App Development <span>•</span> 2024</p>
-          <h3 class="card-title">Tic Tac Toe</h3>
-          <p class="card-description">
-            Play classic Tic Tac Toe with a friend on the same device. No internet needed—just quick, fun matches anytime!
-          </p>
-          <div class="card-tags">
-            <span>Android Studio</span>
-            <span>Java</span>
-          </div>
-          <button class="super-button"
-          data-title="Tic Tac Toe"
-          data-desc="Play classic Tic Tac Toe with your friend offline. Simple, fun, and lightweight!"
-          data-tags="Android Studio, Java"
-          data-img="maxresdefault.jpg"
-          data-github="https://github.com/ishrat02/Tic-Tac-Toe-Android-Application">
-            <span>View Project</span>
-            <svg fill="none" viewBox="0 0 24 24" class="arrow">
-              <path
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="2"
-                stroke="currentColor"
-                d="M5 12h14M13 6l6 6-6 6"
-              ></path>
-            </svg>
-          </button>
-        </div>
-        <div class="card-image">
-          <img
-            src="maxresdefault.jpg"
-            alt="Modern E-commerce"
-          />
-        </div>
-      </div>
-      <div class="portfolio-card">
-        <div class="card-text">
-          <p class="card-category">Web Development <span>•</span> 2025</p>
-          <h3 class="card-title">Personal portfolio</h3>
-          <p class="card-description">
-            A basic portfolio website built with HTML, CSS, and JavaScript to practice layout, styling, and responsive design.
-          </p>
-          <div class="card-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>PHP</span>
-          </div> 
-          <button class="super-button" 
-          data-title="Personal Portfolio"
-          data-desc="My first portfolio website. Fully responsive with HTML, CSS, JavaScript, and PHP for backend."
-          data-tags="HTML, CSS, JavaScript, PHP"
-          data-img="b7b6b186-4008-41a5-b239-88f420c754e3.png"
-          data-github="https://github.com/ishrat02/personal-portfolio"
-          data-demo="https://yourdomain.com">
-            <span>View Project</span>
-            <svg fill="none" viewBox="0 0 24 24" class="arrow">
-              <path
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                stroke-width="2"
-                stroke="currentColor"
-                d="M5 12h14M13 6l6 6-6 6"
-              ></path>
-            </svg>
-          </button>
-        </div>
-        <div class="card-image">
-          <img
-            src="b7b6b186-4008-41a5-b239-88f420c754e3.png"
-            alt="Modern E-commerce"
-          />
-        </div>
-      </div>
+          <?php
+      }
+  } else {
+      echo "<p style='text-align:center;'>No projects added yet.</p>";
+  }
+  ?>
     </section>
     <div class="bottom-sheet" id="bottomSheet">
   <div class="sheet-overlay"></div>
@@ -376,19 +321,19 @@ function closePopup() {
 }
 
 form.addEventListener("submit", function(e) {
-  e.preventDefault(); // prevent page reload
+  e.preventDefault(); 
 
   let formData = new FormData(form);
 
-  fetch("", { // send to same PHP file
+  fetch("", { 
     method: "POST",
     body: formData
   })
   .then(res => res.text())
   .then(data => {
     if (data.trim() === "success") {
-      openPopup();  // show popup **after successful DB insert**
-      form.reset(); // clear form
+      openPopup();  
+      form.reset(); 
     } else {
       alert("Something went wrong!");
     }
