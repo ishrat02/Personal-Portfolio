@@ -1,15 +1,20 @@
 <?php
 session_start();
 
-// Check session; if not set, redirect to login
+// If session not set, check cookie
 if (!isset($_SESSION['username'])) {
-    header('Location: admin.php');
-    exit;
+    if (isset($_COOKIE['username'])) {
+        $_SESSION['username'] = $_COOKIE['username']; // Restore session from cookie
+    } else {
+        header('Location: admin.php');
+        exit;
+    }
 }
-    include 'config.php';
-    $msg_count_result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM contacts");
-    $msg_count_row = mysqli_fetch_assoc($msg_count_result);
-    $msg_count = $msg_count_row['total'];
+
+include 'config.php';
+$msg_count_result = mysqli_query($conn, "SELECT COUNT(*) AS total FROM contacts");
+$msg_count_row = mysqli_fetch_assoc($msg_count_result);
+$msg_count = $msg_count_row['total'];
 ?>
 <!DOCTYPE html>
 <html lang="en">

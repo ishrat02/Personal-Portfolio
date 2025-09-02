@@ -1,11 +1,11 @@
 <?php
 session_start();
-
-// Destroy all session data
 session_unset();
 session_destroy();
 
-// Redirect to login page
+// Remove cookie
+setcookie("username", "", time() - 3600, "/");
+
 header("Location: admin.php");
 exit;
 ?>
