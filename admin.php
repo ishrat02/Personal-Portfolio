@@ -1,6 +1,10 @@
 <?php
 session_start();
-if (isset($_SESSION['username'])) {
+if (isset($_SESSION['username']) || isset($_COOKIE['username'])) {
+    // If only cookie exists, restore session
+    if (!isset($_SESSION['username']) && isset($_COOKIE['username'])) {
+        $_SESSION['username'] = $_COOKIE['username'];
+    }
     header('Location: dashboard.php');
     exit;
 }

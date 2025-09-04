@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -306,35 +307,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </footer>
   <script>
     let popup = document.getElementById("popup");
-let form = document.getElementById("contactForm");
+    let form = document.getElementById("contactForm");
 
-function openPopup() {
-  popup.classList.add("open-popup");
-}
-function closePopup() {
-  popup.classList.remove("open-popup");
-}
-
-form.addEventListener("submit", function(e) {
-  e.preventDefault(); 
-
-  let formData = new FormData(form);
-
-  fetch("", { 
-    method: "POST",
-    body: formData
-  })
-  .then(res => res.text())
-  .then(data => {
-    if (data.trim() === "success") {
-      openPopup();  
-      form.reset(); 
-    } else {
-      alert("Something went wrong!");
+    function openPopup() {
+      popup.classList.add("open-popup");
     }
-  })
-  .catch(err => console.error(err));
-});
+    function closePopup() {
+      popup.classList.remove("open-popup");
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); 
+
+      let formData = new FormData(form);
+
+      fetch("", { 
+        method: "POST",
+        body: formData
+      })
+        .then(res => res.text())
+        .then(data => {
+          if (data.trim() === "success") {
+            openPopup();  
+            form.reset(); 
+          } else {
+            alert("Something went wrong!");
+          }
+        })
+        .catch(err => console.error(err));
+    });
   </script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>

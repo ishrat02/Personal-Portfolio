@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
-  AOS.init();
+  AOS.init({
+  duration: 800,
+  once: false,
+  offset: 200
+});
 });
 
 const textEl = document.getElementById('text_change');
